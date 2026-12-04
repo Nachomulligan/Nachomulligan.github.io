@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="Nachomulligan — game developer and designer focused on gameplay, systems and memorable interactive experiences. Explore games made with Unity and Unreal Engine.">
+  <meta property="og:title" content="Nachomulligan · Game Developer & Designer">
+  <meta property="og:description" content="Gameplay, systems and game design. Explore selected work and the full game archive.">
+  <meta property="og:type" content="website">
+  <title>Nachomulligan · Game Developer & Designer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Nachomulligan, back to top"><span class="brand-icon">N<span class="brand-spark">✦</span></span><span>nachomulligan<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#work">Work</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://nachomulligan.itch.io/" target="_blank" rel="noopener noreferrer">Play on itch.io <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="signal"></span> GAME DEVELOPER / GAME DESIGNER <span class="eyebrow-line"></span> BUENOS AIRES, AR</div>
+          <h1 id="hero-title">Building worlds.<br><em>Making them play.</em></h1>
+          <p class="hero-lead">I'm <strong>Nachomulligan</strong>. I design and program gameplay systems that turn an idea into something you can feel, learn and master.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="button button-ghost" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-meta"><span>UNITY / C#</span><span class="meta-divider"></span><span>UNREAL / BLUEPRINTS</span><span class="meta-divider"></span><span>GAME DESIGN</span></div>
+        </div>
+        <div class="hero-side" aria-hidden="true"><span>PORTFOLIO</span><span>2026 — ∞</span></div>
+      </div>
+      <a class="scroll-cue" href="#featured" aria-label="Scroll to featured projects"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="featured section container" id="featured" aria-labelledby="featured-title">
+      <div class="section-head reveal"><div><p class="kicker">A CLOSER LOOK</p><h2 id="featured-title">Featured work<span class="accent">.</span></h2></div><p>Three projects, three different challenges. From fast microgames to combat systems and strategic survival.</p></div>
+      <div class="featured-grid" id="featured-grid"></div>
+    </section>
+
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head reveal"><div><p class="kicker">THE FULL ARCHIVE</p><h2 id="work-title">Games & collaborations<span class="accent">.</span></h2></div><p>Every game currently visible on my itch.io profile. Select a card to learn more, or jump straight in and play.</p></div>
+        <div class="work-controls reveal"><div class="filters" role="group" aria-label="Filter games"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All <span id="all-count"></span></button><button type="button" class="filter" data-filter="action" aria-pressed="false">Action</button><button type="button" class="filter" data-filter="strategy" aria-pressed="false">Strategy</button><button type="button" class="filter" data-filter="platformer" aria-pressed="false">Platformer</button><button type="button" class="filter" data-filter="narrative" aria-pressed="false">Narrative</button><button type="button" class="filter" data-filter="other" aria-pressed="false">More</button></div><span class="result-count" id="result-count" aria-live="polite"></span></div>
+        <div class="project-grid" id="project-grid"></div>
+        <p class="archive-note">Collaborative projects link to their original itch.io creators. Descriptions and credits reflect the published pages and my CV.</p>
+      </div>
+    </section>
+
+    <section class="about section container" id="about" aria-labelledby="about-title">
+      <div class="about-art reveal" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="about-emblem">N<span>✦</span></div><div class="about-art-caption">DESIGN <span>→</span> BUILD <span>→</span> PLAY</div></div>
+      <div class="about-copy reveal"><p class="kicker">THE PERSON BEHIND THE PLAY</p><h2 id="about-title">Curiosity in design.<br><span>Care in execution.</span></h2><p>I'm a game developer and designer based in Buenos Aires, Argentina. I work across game mechanics, gameplay programming and interactive experiences, from the first prototype to the details that make a game feel right.</p><p>I build in Unity with C# and Unreal Engine with Blueprints, and have worked on online multiplayer with Photon. I'm one course away from completing my Bachelor's degree in Video Game Development at UADE.</p><div class="about-facts"><div><strong>Unity + Unreal</strong><span>Engines</span></div><div><strong>Gameplay + design</strong><span>Focus</span></div><div><strong>Spanish + English C1</strong><span>Languages</span></div></div></div>
+    </section>
+
+    <section class="toolkit section" id="toolkit" aria-labelledby="toolkit-title"><div class="container"><div class="section-head reveal"><div><p class="kicker">HOW I WORK</p><h2 id="toolkit-title">The toolkit<span class="accent">.</span></h2></div><p>Tools are only useful when they support a stronger player experience.</p></div><div class="toolkit-grid"><article class="toolkit-card reveal"><span class="toolkit-symbol">01</span><h3>Gameplay systems</h3><p>Mechanics, interaction, combat, timing and iteration with the player's experience at the center.</p><span>UNITY · C# · UNREAL · BLUEPRINTS</span></article><article class="toolkit-card reveal"><span class="toolkit-symbol">02</span><h3>Multiplayer & production</h3><p>Online multiplayer work with Photon, version control and collaboration across team projects.</p><span>PHOTON · GITHUB · HACKNPLAN · JIRA</span></article><article class="toolkit-card reveal"><span class="toolkit-symbol">03</span><h3>Design & presentation</h3><p>Mechanics, levels, narrative, interfaces and visual workflows that make ideas understandable and playable.</p><span>GAME DESIGN · UI/UX · BLENDER · CANVA</span></article></div></div></section>
+
+    <section class="contact section container" id="contact" aria-labelledby="contact-title"><div class="contact-panel reveal"><div class="contact-orbit" aria-hidden="true"></div><p class="kicker">LET'S MAKE SOMETHING PLAYABLE</p><h2 id="contact-title">Have a game in mind?<br><em>Let's talk.</em></h2><p>I'm interested in gameplay programming and game design opportunities, and in meeting people who care about games as much as I do.</p><div class="contact-actions"><a class="button button-primary" href="mailto:ignaciodiazmulligan@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="https://www.linkedin.com/in/ignaciodiazmulligan/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#top"><span class="brand-icon">N<span class="brand-spark">✦</span></span><span>nachomulligan<span class="brand-dot">.</span></span></a><p>Designed and built for the games I love making.</p><div><a href="https://github.com/Nachomulligan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://nachomulligan.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a><a href="#top">Back to top ↑</a></div></div></footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><button class="dialog-close" type="button" aria-label="Close project details">×</button><div class="dialog-image-wrap"><img id="dialog-image" alt=""></div><div class="dialog-body"><p class="kicker" id="dialog-category"></p><h2 id="dialog-title"></h2><p class="dialog-description" id="dialog-description"></p><div class="dialog-role" id="dialog-role"></div><div class="dialog-tags" id="dialog-tags"></div><a class="button button-primary dialog-link" id="dialog-link" target="_blank" rel="noopener noreferrer">View on itch.io <span aria-hidden="true">↗</span></a></div></div></dialog>
+</body>
+</html>

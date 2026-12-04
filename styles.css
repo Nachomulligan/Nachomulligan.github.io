@@ -37,3 +37,47 @@
 .project-neighbors button{padding:10px;text-align:left;max-width:48%}
 .project-neighbors button:hover,.gallery-controls button:hover,.gallery-thumbs button:hover{border-color:#67e2d3}
 @media(max-width:740px){.project-dialog .dialog-shell{display:block}.dialog-image-wrap{position:relative}.project-facts{grid-template-columns:1fr}.project-neighbors{flex-wrap:wrap}}
+
+/* Project detail redesign: full-width gallery, editorial story and compact fact panel */
+.project-dialog{width:min(1030px,calc(100% - 28px));max-height:min(94vh,1100px);border-radius:18px;border:1px solid #466476;background:#14273a;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 35px 115px #000c}
+.project-dialog::backdrop{background:#020b17d9;backdrop-filter:blur(10px)}
+.project-dialog .dialog-shell{display:block;position:relative}
+.dialog-close{position:sticky;float:right;top:16px;margin-right:16px;margin-bottom:-58px;z-index:10;background:#071724e8;border:1px solid #90b3c0;box-shadow:0 5px 20px #0009}
+.dialog-image-wrap{height:auto;position:relative;top:auto;background:#07121e;overflow:hidden}
+.dialog-image-wrap>img{display:block;width:100%;height:clamp(260px,45vw,510px);aspect-ratio:auto;object-fit:contain;background:#050d18}
+.gallery-controls{position:absolute;left:0;right:0;bottom:90px;justify-content:space-between;padding:0 24px;pointer-events:none}
+.gallery-controls button{width:44px;height:44px;border-radius:50%;background:#081c2bda;border-color:#94b4bc;pointer-events:auto;box-shadow:0 7px 20px #0009;transition:transform .2s,background .2s}
+.gallery-controls button:hover{transform:scale(1.08);background:#215061}
+.gallery-controls span{padding:6px 12px;border-radius:99px;background:#071624d9;color:white;font-size:12px;letter-spacing:.1em;align-self:end;pointer-events:none}
+.gallery-thumbs{justify-content:center;gap:10px;padding:14px 22px 18px;min-height:87px;background:linear-gradient(110deg,#102238,#182945);border-top:1px solid #344c60}
+.gallery-thumbs button{flex:0 0 85px;height:55px;border-radius:7px;transition:transform .2s,border-color .2s;opacity:.66}
+.gallery-thumbs button:hover,.gallery-thumbs button[aria-current=true]{transform:translateY(-3px);opacity:1}
+.gallery-thumbs button[aria-current=true]{border-color:#77e2d6;box-shadow:0 0 0 2px #77e2d6}
+.gallery-controls[hidden],.gallery-thumbs[hidden]{display:none}
+.dialog-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,290px);column-gap:clamp(26px,5vw,65px);row-gap:25px;padding:clamp(28px,4vw,48px);background:radial-gradient(circle at 0 0,#1a394b 0,#172b40 45%,#122538 100%)}
+.dialog-story{min-width:0}.dialog-story .kicker{letter-spacing:.16em}.dialog-body h2{font-size:clamp(34px,4.5vw,55px);margin:4px 0 13px;text-wrap:balance}
+.dialog-description{font-size:18px;line-height:1.55;color:#f1f7f4;font-weight:600;margin:0 0 20px}
+.dialog-overview p{font-size:15px;line-height:1.78;color:#bfd2d6;margin:0 0 14px}
+.dialog-highlights{border-top:1px solid #53708065;margin-top:26px;padding-top:8px}
+.dialog-highlights h3{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#81e8da}
+.dialog-highlights ul{font-size:14px;line-height:1.7;color:#d5e5e4;padding-left:19px}
+.dialog-aside{align-self:start;border:1px solid #365368;border-radius:12px;background:linear-gradient(155deg,#0a1b2b,#0d2034);padding:23px 20px 20px;box-shadow:0 14px 35px #08152255}
+.project-facts{display:block;margin:0;padding:0;border:0}.project-facts>div{display:block;margin:0;padding:0 0 15px}.project-facts>div+div{border-top:1px solid #36536877;padding-top:15px}
+.project-facts dt{font-size:10px;letter-spacing:.16em;color:#87dace;margin:0 0 5px}.project-facts dd{font-size:14px;line-height:1.5;color:#e6f1f1;font-weight:600}
+.dialog-tags{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #36536877;padding-top:15px;margin:0 0 19px}.dialog-tags span{font-size:11px;padding:5px 8px;border:1px solid #49667a;background:#192e42;border-radius:5px;color:#dce9e9}
+.dialog-link{display:flex;width:100%;background:#78c9f1;color:#071b2d;box-shadow:0 5px 18px #4089a335}
+.dialog-link:hover{background:#9de0fa}
+.project-neighbors{grid-column:1/-1;border-top:1px solid #5a75825c;padding-top:20px;margin-top:10px;gap:20px}
+.project-neighbors button{max-width:48%;background:#10283b;padding:12px 16px;transition:transform .2s,border-color .2s}
+.project-neighbors button:hover{transform:translateY(-2px)}
+.project-dialog[data-theme=narrative] .dialog-body{background:radial-gradient(circle at 0 0,#3b294a,#1b2941 50%,#142334)}
+.project-dialog[data-theme=strategy] .dialog-body{background:radial-gradient(circle at 0 0,#274850,#172f41 50%,#122538)}
+.project-dialog[data-theme=action] .dialog-body{background:radial-gradient(circle at 0 0,#4a3040,#243349 50%,#142538)}
+.project-dialog[data-theme=platformer] .dialog-body{background:radial-gradient(circle at 0 0,#284659,#1b3349 50%,#13263a)}
+@media(max-width:760px){.project-dialog{width:calc(100% - 12px);max-height:96dvh}.dialog-body{display:block;padding:26px 21px}.dialog-aside{margin-top:28px}.dialog-image-wrap>img{height:clamp(230px,56vw,390px)}.gallery-controls{bottom:80px;padding:0 12px}.gallery-thumbs{justify-content:flex-start;padding:11px 15px}.gallery-thumbs button{flex-basis:68px;height:48px}.project-neighbors{display:flex;margin-top:25px}.project-neighbors button{font-size:12px}.dialog-close{top:9px;margin-right:9px}}
+@media(prefers-reduced-motion:reduce){.gallery-controls button,.gallery-thumbs button,.project-neighbors button{transition:none}}
+
+/* Keep project context visible above the fold */
+.dialog-image-wrap>img{height:clamp(250px,37vw,400px)}
+.gallery-thumbs{min-height:75px;padding-block:10px}
+@media(max-width:760px){.dialog-image-wrap>img{height:clamp(220px,57vw,310px)}}

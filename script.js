@@ -52,16 +52,16 @@ function showGallery(index){
 }
 function openProject(project,trigger){
   if(!dialog.open)lastFocus=trigger;
-  currentProject=project; title.textContent=project.title;category.textContent=project.category.toUpperCase();
+  currentProject=project; dialog.dataset.theme=project.filter; title.textContent=project.title;category.textContent=project.category.toUpperCase();
   description.textContent=project.short;
   byId("dialog-overview").replaceChildren(...(project.overview||[project.description]).map(t=>{const p=document.createElement("p");p.textContent=t;return p}));
   const highlights=byId("dialog-highlights");highlights.replaceChildren();
   if(project.highlights?.length){const h=document.createElement("h3");h.textContent="Highlights";const ul=document.createElement("ul");project.highlights.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li)});highlights.append(h,ul)}
   byId("dialog-status").textContent=project.status||"See itch.io";
   byId("dialog-team").textContent=project.team||"See itch.io";
-  byId("dialog-platform").textContent=project.platform||"See itch.io";
-  role.textContent=project.contribution||project.role||"Individual contribution not listed publicly";
-  tags.replaceChildren(...project.tags.map(tag=>{const item=document.createElement("span");item.textContent=tag;return item}));link.href=project.url;
+  byId("dialog-platform").textContent=[project.engine,project.platform].filter(Boolean).join(" · ")||"See itch.io";
+  role.textContent=project.contribution||project.role||"Role to be confirmed";
+  tags.replaceChildren(...[...(project.engine?[project.engine]:[]),...project.tags].map(tag=>{const item=document.createElement("span");item.textContent=tag;return item}));link.href=project.url;
   const gallery=project.gallery?.length?project.gallery:[project.image];
   byId("gallery-thumbs").replaceChildren(...gallery.map((src,i)=>{const button=document.createElement("button");button.type="button";button.setAttribute("aria-label",`Show screenshot ${i+1}`);const thumb=document.createElement("img");thumb.src=src;thumb.alt="";thumb.loading="lazy";button.append(thumb);button.addEventListener("click",()=>showGallery(i));return button}));
   byId("gallery-thumbs").hidden=gallery.length<2;showGallery(0);

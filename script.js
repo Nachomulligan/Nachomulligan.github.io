@@ -13,6 +13,8 @@ const projects = [
   {title:"Futatsu no Shinzo",category:"Visual novel",filter:"narrative",image:"https://img.itch.zone/aW1nLzEzOTkzMzgyLmpwZw==/315x250%23c/Zi41LD.jpg",url:"https://mymysutra.itch.io/futatsu-no-shinzo",short:"A visual novel about two hearts.",description:"A collaborative visual novel published as Futatsu no shinzo (two hearts / dos corazones). Visit its itch.io page to explore the story.",tags:["Visual novel","Narrative","Team project"]}
 ];
 
+projects.forEach(p => Object.assign(p, projectDetails[p.title] || {}));
+
 const featuredGrid=document.querySelector("#featured-grid");
 const projectGrid=document.querySelector("#project-grid");
 const dialog=document.querySelector("#project-dialog");
@@ -38,12 +40,39 @@ document.addEventListener("click",event=>{
   const trigger=event.target.closest("[data-project]");
   if(trigger){const project=projects.find(p=>p.title===trigger.dataset.project);if(project)openProject(project,trigger)}
 });
-function openProject(project,trigger){
-  lastFocus=trigger;image.src=project.image;image.alt=`Cover art for ${project.title}`;title.textContent=project.title;category.textContent=project.category.toUpperCase();description.textContent=project.description;
-  role.hidden=!project.role;role.replaceChildren();if(project.role){const strong=document.createElement("strong");strong.textContent="MY CONTRIBUTION  ";role.append(strong,document.createTextNode(project.role))}
-  tags.replaceChildren(...project.tags.map(tag=>{const item=document.createElement("span");item.textContent=tag;return item}));link.href=project.url;
-  dialog.showModal();document.body.style.overflow="hidden";
+let galleryIndex=0, currentProject=null;
+const byId=id=>document.getElementById(id);
+function showGallery(index){
+  const gallery=currentProject.gallery?.length?currentProject.gallery:[currentProject.image];
+  galleryIndex=(index+gallery.length)%gallery.length;
+  image.src=gallery[galleryIndex]; image.alt=`${currentProject.title} screenshot ${galleryIndex+1} of ${gallery.length}`;
+  byId("gallery-count").textContent=`${galleryIndex+1} / ${gallery.length}`;
+  byId("gallery-controls").hidden=gallery.length<2;
+  [...byId("gallery-thumbs").children].forEach((button,i)=>button.setAttribute("aria-current",i===galleryIndex?"true":"false"));
 }
+function openProject(project,trigger){
+  if(!dialog.open)lastFocus=trigger;
+  currentProject=project; title.textContent=project.title;category.textContent=project.category.toUpperCase();
+  description.textContent=project.short;
+  byId("dialog-overview").replaceChildren(...(project.overview||[project.description]).map(t=>{const p=document.createElement("p");p.textContent=t;return p}));
+  const highlights=byId("dialog-highlights");highlights.replaceChildren();
+  if(project.highlights?.length){const h=document.createElement("h3");h.textContent="Highlights";const ul=document.createElement("ul");project.highlights.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li)});highlights.append(h,ul)}
+  byId("dialog-status").textContent=project.status||"See itch.io";
+  byId("dialog-team").textContent=project.team||"See itch.io";
+  byId("dialog-platform").textContent=project.platform||"See itch.io";
+  role.textContent=project.contribution||project.role||"Individual contribution not listed publicly";
+  tags.replaceChildren(...project.tags.map(tag=>{const item=document.createElement("span");item.textContent=tag;return item}));link.href=project.url;
+  const gallery=project.gallery?.length?project.gallery:[project.image];
+  byId("gallery-thumbs").replaceChildren(...gallery.map((src,i)=>{const button=document.createElement("button");button.type="button";button.setAttribute("aria-label",`Show screenshot ${i+1}`);const thumb=document.createElement("img");thumb.src=src;thumb.alt="";thumb.loading="lazy";button.append(thumb);button.addEventListener("click",()=>showGallery(i));return button}));
+  byId("gallery-thumbs").hidden=gallery.length<2;showGallery(0);
+  const position=projects.indexOf(project);const prev=projects[(position-1+projects.length)%projects.length],next=projects[(position+1)%projects.length];
+  byId("project-prev").textContent=`← Previous: ${prev.title}`;byId("project-prev").onclick=()=>{openProject(prev,trigger);dialog.scrollTop=0};
+  byId("project-next").textContent=`Next: ${next.title} →`;byId("project-next").onclick=()=>{openProject(next,trigger);dialog.scrollTop=0};
+  if(!dialog.open){dialog.showModal();document.body.style.overflow="hidden"}
+}
+byId("gallery-prev").addEventListener("click",()=>showGallery(galleryIndex-1));
+byId("gallery-next").addEventListener("click",()=>showGallery(galleryIndex+1));
+dialog.addEventListener("keydown",event=>{if(event.key==="ArrowLeft")showGallery(galleryIndex-1);if(event.key==="ArrowRight")showGallery(galleryIndex+1)});
 function closeProject(){dialog.close();document.body.style.overflow="";image.removeAttribute("src");lastFocus?.focus()}
 document.querySelector(".dialog-close").addEventListener("click",closeProject);
 dialog.addEventListener("click",event=>{if(event.target===dialog)closeProject()});

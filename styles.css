@@ -13,3 +13,27 @@
 @media(max-width:760px){.container{width:min(calc(100% - 36px),var(--max))}.nav{height:68px}.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:6px;width:42px;height:42px;border:1px solid #40606d;border-radius:7px;background:#102737;padding:10px}.menu-toggle span{height:2px;width:100%;background:var(--teal)}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#0b2030;border-bottom:1px solid var(--line);padding:18px;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links>a{padding:12px;font-size:16px}.nav-links .nav-cta{margin-top:8px;text-align:center}.hero{min-height:700px}.hero:before{background:linear-gradient(90deg,#04111deb,#04111dc7 70%,#04111d88),linear-gradient(0deg,#071522,transparent 28%)}.hero-art{background-position:54% center;opacity:.5}.hero h1{font-size:clamp(50px,11vw,76px)}.hero-side{display:none}.hero-meta{margin-top:46px}.section{padding-top:85px;padding-bottom:85px}.section-head{display:block;margin-bottom:30px}.section-head>p{margin-top:18px}.featured-grid{grid-template-columns:1fr}.featured-card,.featured-card:last-child{display:flex;grid-column:auto;min-height:0}.featured-card:last-child .featured-image,.featured-image{height:230px}.featured-card:last-child .featured-content,.featured-content{padding:0 22px 24px}.project-grid{grid-template-columns:repeat(2,1fr)}.work-controls{align-items:start;flex-direction:column}.about{grid-template-columns:1fr}.about-art{min-height:380px}.toolkit-grid{grid-template-columns:1fr}.toolkit-card{min-height:230px}.footer-inner{flex-wrap:wrap}.footer p{order:3;width:100%;margin:0}}
 @media(max-width:510px){.hero{min-height:740px}.hero-content{padding-top:115px}.hero h1{font-size:clamp(45px,12vw,60px)}.hero-lead{font-size:17px}.eyebrow{font-size:10px;letter-spacing:.08em}.hero-actions .button{width:100%}.hero-meta{font-size:10px;gap:8px}.section h2{font-size:42px}.project-grid{grid-template-columns:1fr}.project-image{aspect-ratio:1.55}.project-info h3,.project-info p{min-height:0}.about-art{min-height:330px}.about-facts{grid-template-columns:1fr 1fr}.contact-panel{padding:45px 24px}.contact-panel h2{font-size:46px}.contact-actions .button{width:100%}.footer-inner>div{flex-wrap:wrap}.dialog-image-wrap{height:230px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Detailed project stories */
+.project-dialog{width:min(1080px,calc(100% - 24px));max-height:min(90vh,1000px);overflow-y:auto}
+.project-dialog .dialog-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+.dialog-image-wrap{position:sticky;top:0;min-width:0;background:#081521}
+.dialog-image-wrap>img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#06111c}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:20px;padding:8px;color:#dcebe9}
+.gallery-controls[hidden],.gallery-thumbs[hidden]{display:none}
+.gallery-controls button,.gallery-thumbs button,.project-neighbors button{cursor:pointer;background:#142938;color:#eaf5f3;border:1px solid #355263;border-radius:9px}
+.gallery-controls button{width:36px;height:36px;font-size:25px;line-height:1}
+.gallery-thumbs{display:flex;gap:8px;padding:8px 14px 18px;overflow-x:auto}
+.gallery-thumbs button{flex:0 0 72px;padding:2px;height:52px;overflow:hidden}
+.gallery-thumbs button[aria-current=true]{border-color:#67e2d3;box-shadow:0 0 0 1px #67e2d3}
+.gallery-thumbs img{width:100%;height:100%;object-fit:cover}
+.dialog-overview p{line-height:1.7;color:#cfdddc;margin:0 0 14px}
+.dialog-highlights h3{font-size:1rem;margin:24px 0 8px}
+.dialog-highlights ul{padding-left:20px;line-height:1.7;color:#cadad8}
+.project-facts{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:24px 0;padding:18px 0;border-block:1px solid #355263}
+.project-facts dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#67ded1;margin-bottom:5px}
+.project-facts dd{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.project-neighbors{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.project-neighbors button{padding:10px;text-align:left;max-width:48%}
+.project-neighbors button:hover,.gallery-controls button:hover,.gallery-thumbs button:hover{border-color:#67e2d3}
+@media(max-width:740px){.project-dialog .dialog-shell{display:block}.dialog-image-wrap{position:relative}.project-facts{grid-template-columns:1fr}.project-neighbors{flex-wrap:wrap}}

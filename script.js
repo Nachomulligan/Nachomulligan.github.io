@@ -29,17 +29,24 @@ let lastFocus=null;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 function imageMarkup(project){return `<img src="${escapeHTML(project.image)}" alt="Cover art for ${escapeHTML(project.title)}" loading="lazy" decoding="async">`}
 function render(){
-  featuredGrid.innerHTML=projects.filter(p=>p.featured).map((p,i)=>`<article class="featured-card reveal"><div class="featured-image">${imageMarkup(p)}</div><div class="featured-content"><span class="project-index">SELECTED WORK / 0${i+1}</span><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.short)}</p><p class="role-line"><strong>My role:</strong> ${escapeHTML(p.role)}</p><button class="featured-open" type="button" data-project="${escapeHTML(p.title)}" aria-label="Read about ${escapeHTML(p.title)}">Explore project <span aria-hidden="true">↗</span></button></div></article>`).join("");
-  projectGrid.innerHTML=projects.map(p=>`<article class="project-card reveal" data-category="${p.filter}"><div class="project-image">${imageMarkup(p)}</div><div class="project-info"><span class="project-type">${escapeHTML(p.category.toUpperCase())}</span><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.short)}</p><button class="project-open" type="button" data-project="${escapeHTML(p.title)}" aria-label="Read about ${escapeHTML(p.title)}">Project details <span aria-hidden="true">↗</span></button></div></article>`).join("");
+  featuredGrid.innerHTML=projects.filter(p=>p.featured).map((p,i)=>`<article class="featured-card reveal" data-project="${escapeHTML(p.title)}" tabindex="0" role="button" aria-label="Open ${escapeHTML(p.title)} project details"><div class="featured-image">${imageMarkup(p)}<span class="play-overlay">VIEW PROJECT <b aria-hidden="true">↗</b></span></div><div class="featured-content"><span class="project-index">SELECTED WORK / 0${i+1}</span><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.short)}</p><p class="role-line"><strong>My role:</strong> ${escapeHTML(p.role)}</p><span class="featured-open">Project details <span aria-hidden="true">↗</span></span></div></article>`).join("");
+  projectGrid.innerHTML=projects.map(p=>`<article class="project-card reveal" data-category="${p.filter}" data-project="${escapeHTML(p.title)}" tabindex="0" role="button" aria-label="Open ${escapeHTML(p.title)} project details"><div class="project-image">${imageMarkup(p)}<span class="play-overlay">VIEW PROJECT <b aria-hidden="true">↗</b></span></div><div class="project-info"><span class="project-type">${escapeHTML(p.category.toUpperCase())}</span><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.short)}</p><span class="project-open">Project details <span aria-hidden="true">↗</span></span></div></article>`).join("");
   document.querySelector("#all-count").textContent=projects.length;
   document.querySelector("#result-count").textContent=`${projects.length} projects`;
 }
 render();
 
-document.addEventListener("click",event=>{
-  const trigger=event.target.closest("[data-project]");
-  if(trigger){const project=projects.find(p=>p.title===trigger.dataset.project);if(project)openProject(project,trigger)}
-});
+function activateProjectCard(event){
+  if(event.type==="keydown"&&!(["Enter"," "].includes(event.key)))return;
+  const card=event.target.closest("[data-project]");
+  if(!card)return;
+  if(event.target.closest("a,button"))return;
+  if(event.type==="keydown")event.preventDefault();
+  const project=projects.find(p=>p.title===card.dataset.project);
+  if(project)openProject(project,card);
+}
+document.addEventListener("click",activateProjectCard);
+document.addEventListener("keydown",activateProjectCard);
 let galleryIndex=0, currentProject=null;
 const byId=id=>document.getElementById(id);
 function showGallery(index){
